@@ -36,7 +36,7 @@ npm install
 Create a `.env.local` file inside the `frontend` directory:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:3001
+BACKEND_URL=http://localhost:3001
 ```
 
 ## 🚀 Start Development Server
