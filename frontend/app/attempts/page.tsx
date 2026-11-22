@@ -16,6 +16,7 @@ import {
 
 import api from "@/lib/api";
 import { Attempt } from "@/types";
+import LLDLoader from "@/components/LLDLoader";
 
 export default function AttemptsPage() {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
@@ -163,11 +164,7 @@ export default function AttemptsPage() {
   };
 
   if (loading) {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-700" />
-      </main>
-    );
+    return <LLDLoader />;
   }
 
   return (

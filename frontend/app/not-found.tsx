@@ -3,7 +3,7 @@ import { ArrowLeft, SearchX } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <main className="flex flex-1 items-center justify-center bg-slate-50 px-4">
       <div className="max-w-md text-center">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100">
           <SearchX className="h-8 w-8 text-slate-600" />

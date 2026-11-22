@@ -24,16 +24,6 @@ export default function Footer() {
           >
             Attempts
           </Link>
-
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-slate-500 transition hover:text-slate-900"
-          >
-            <GitBranch className="h-4 w-4" />
-          </a>
         </div>
       </div>
     </footer>

@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock3,
-  Loader2,
   PlayCircle,
   Sparkles,
   Trophy,
@@ -18,6 +17,8 @@ import {
 import api from "@/lib/api";
 import { Attempt, Problem } from "@/types";
 import { useAuth } from "@/context/AuthContext";
+
+import LLDLoader from "@/components/LLDLoader";
 
 export default function DashboardPage() {
   const [problems, setProblems] = useState<Problem[]>([]);
@@ -142,17 +143,12 @@ export default function DashboardPage() {
   };
 
   if (loading) {
-    return (
-      <main className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-slate-50">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-700" />
-      </main>
-    );
+    return <LLDLoader />;
   }
 
   return (
     <main className="min-h-[calc(100vh-64px)] bg-slate-50">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        {/* Hero */}
         <section className="rounded-3xl bg-slate-900 px-6 py-10 text-white sm:px-10 sm:py-14">
           <p className="mb-3 text-sm font-semibold tracking-wide text-slate-300">
             LOW-LEVEL DESIGN PRACTICE
@@ -187,7 +183,6 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Statistics */}
         <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => {
             const Icon = stat.icon;
@@ -215,7 +210,6 @@ export default function DashboardPage() {
           })}
         </section>
 
-        {/* Best Score */}
         {scores.length > 0 && (
           <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -247,7 +241,6 @@ export default function DashboardPage() {
           </section>
         )}
 
-        {/* Recent Attempts */}
         <section className="mt-10">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -337,7 +330,6 @@ export default function DashboardPage() {
           )}
         </section>
 
-        {/* Quick Actions */}
         <section className="mt-10">
           <div className="mb-5">
             <h2 className="text-2xl font-bold text-slate-900">Quick Actions</h2>

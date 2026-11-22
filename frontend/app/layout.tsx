@@ -17,10 +17,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className="flex min-h-screen flex-col">
         <AuthProvider>
           <Navbar />
-          {children}
+          <div className="flex flex-1 flex-col">
+            {children}
+          </div>
           <Footer />
         </AuthProvider>
       </body>

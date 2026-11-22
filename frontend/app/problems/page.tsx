@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  Loader2,
   Search,
   SearchX,
   ListChecks,
@@ -13,6 +12,7 @@ import {
 
 import api from "@/lib/api";
 import { Problem } from "@/types";
+import LLDLoader from "@/components/LLDLoader";
 
 type DifficultyFilter = "ALL" | "EASY" | "MEDIUM" | "HARD";
 
@@ -85,11 +85,7 @@ export default function ProblemsPage() {
   };
 
   if (loading) {
-    return (
-      <main className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-slate-50">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-700" />
-      </main>
-    );
+    return <LLDLoader />;
   }
 
   return (
@@ -136,8 +132,8 @@ export default function ProblemsPage() {
               key={filter.value}
               onClick={() => setSelectedDifficulty(filter.value)}
               className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition ${selectedDifficulty === filter.value
-                  ? "bg-slate-900 text-white"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                ? "bg-slate-900 text-white"
+                : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
                 }`}
             >
               {filter.label}
