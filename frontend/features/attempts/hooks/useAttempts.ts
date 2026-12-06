@@ -8,6 +8,7 @@ export function useAttempts() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState("");
   const [retryingId, setRetryingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -43,24 +44,22 @@ export function useAttempts() {
     };
   }, []);
 
-  const deleteAttempt = async (attemptId: string) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this attempt?",
-    );
-
-    if (!confirmed) return;
-
+  const deleteAttempt = async (attemptId: string): Promise<boolean> => {
     try {
       setDeletingId(attemptId);
+      setDeleteError("");
 
       await attemptsService.delete(attemptId);
 
       setAttempts((currentAttempts) =>
         currentAttempts.filter((attempt) => attempt.id !== attemptId),
       );
+
+      return true;
     } catch (error) {
       console.error(error);
-      window.alert("Failed to delete attempt.");
+      setDeleteError("Failed to delete attempt. Please try again.");
+      return false;
     } finally {
       setDeletingId(null);
     }
@@ -87,13 +86,17 @@ export function useAttempts() {
     }
   };
 
+  const clearDeleteError = () => setDeleteError("");
+
   return {
     attempts,
     loading,
     error,
     deletingId,
+    deleteError,
     retryingId,
     deleteAttempt,
     retryEvaluation,
+    clearDeleteError,
   };
 }

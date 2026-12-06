@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { AlertCircle } from "lucide-react";
 
 import LLDLoader from "@/components/LLDLoader";
@@ -7,18 +8,50 @@ import LLDLoader from "@/components/LLDLoader";
 import AttemptCard from "@/features/attempts/components/AttemptCard";
 import AttemptsEmptyState from "@/features/attempts/components/AttemptsEmptyState";
 import AttemptsHeader from "@/features/attempts/components/AttemptsHeader";
+import DeleteAttemptModal from "@/features/attempts/components/DeleteAttemptModal";
 import { useAttempts } from "@/features/attempts/hooks/useAttempts";
+import type { Attempt } from "@/types";
 
 export default function AttemptsPage() {
+  const [deleteTarget, setDeleteTarget] = useState<Attempt | null>(null);
+
   const {
     attempts,
     loading,
     error,
     deletingId,
+    deleteError,
     retryingId,
     deleteAttempt,
     retryEvaluation,
+    clearDeleteError,
   } = useAttempts();
+
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+
+    const deleted = await deleteAttempt(deleteTarget.id);
+
+    if (deleted) {
+      setDeleteTarget(null);
+    }
+  };
+
+  const openDeleteModal = (attemptId: string) => {
+    const attempt = attempts.find((item) => item.id === attemptId);
+
+    if (attempt) {
+      clearDeleteError();
+      setDeleteTarget(attempt);
+    }
+  };
+
+  const closeDeleteModal = () => {
+    if (deletingId) return;
+
+    clearDeleteError();
+    setDeleteTarget(null);
+  };
 
   if (loading) {
     return <LLDLoader />;
@@ -46,13 +79,23 @@ export default function AttemptsPage() {
                 attempt={attempt}
                 deleting={deletingId === attempt.id}
                 retrying={retryingId === attempt.id}
-                onDelete={deleteAttempt}
+                onDelete={openDeleteModal}
                 onRetry={retryEvaluation}
               />
             ))}
           </div>
         )}
       </div>
+
+      {deleteTarget && (
+        <DeleteAttemptModal
+          problemTitle={deleteTarget.problem?.title || "this attempt"}
+          deleting={deletingId === deleteTarget.id}
+          error={deleteError}
+          onCancel={closeDeleteModal}
+          onConfirm={handleDelete}
+        />
+      )}
     </main>
   );
 }
