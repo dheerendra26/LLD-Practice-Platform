@@ -6,7 +6,7 @@ A modern full-stack **Low-Level Design practice platform** where users can solve
 
 ## 🚀 Live Demo
 
-[View Live Demo](https://flow-bit-io.vercel.app)
+[View Live Demo](https://archie-lld.vercel.app)
 
 ## 🚀 Features
 
